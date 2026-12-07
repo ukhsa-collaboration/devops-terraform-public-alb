@@ -32,6 +32,8 @@ module "alb" {
     }
   }
 
+  waf_body_size_exempt_paths = ["/api/v1/uploads"]
+
   egress_security_group_ids = {
     app = "sg-0123456789abcdef0"
     cms = "sg-11111111111111111"

@@ -82,6 +82,25 @@ variable "waf_managed_rule_overrides" {
   }
 }
 
+variable "waf_body_size_exempt_paths" {
+  description = "Exact URI paths, such as file upload endpoints, that may receive request bodies over 8 KB. Only applies when the WAF is enabled and the core rule set is enforced. AWS WAF only inspects the first 8 KB of a body, so the application must validate input on these paths."
+  type        = list(string)
+  default     = []
+
+  validation {
+    condition = alltrue([
+      for path in var.waf_body_size_exempt_paths :
+      startswith(path, "/") && length(path) <= 200
+    ])
+    error_message = "waf_body_size_exempt_paths entries must start with / and be at most 200 characters."
+  }
+
+  validation {
+    condition     = length(distinct(var.waf_body_size_exempt_paths)) == length(var.waf_body_size_exempt_paths)
+    error_message = "waf_body_size_exempt_paths entries must be unique."
+  }
+}
+
 variable "access_logs_bucket_name" {
   description = "Name of the pre-created S3 bucket that receives ALB access logs."
   type        = string
