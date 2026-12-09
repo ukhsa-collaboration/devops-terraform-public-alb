@@ -36,9 +36,7 @@ locals {
   # Count mode still labels oversized requests, which lets
   # BlockOversizedBodyUnlessExempt block them on every non-exempt path.
   waf_body_size_count_override = local.waf_body_size_exemptions_enabled ? {
-    AWSManagedRulesCommonRuleSet = {
-      SizeRestrictions_BODY = "count"
-    }
+    SizeRestrictions_BODY = "count"
   } : {}
 }
 
